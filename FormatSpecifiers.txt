@@ -1,0 +1,101 @@
+
+printf() Format Specifiers in C:
+
+| **Specifier** | **Purpose / Type**                        | **Example**                   | **Output Example** | **Why Used / Explanation**               |
+| ------------- | ----------------------------------------- | ----------------------------- | ------------------ | ---------------------------------------- |
+| `%d`          | Signed decimal integer (`int`)            | `printf("%d", 42);`           | `42`               | Prints normal signed integers.           |
+| `%i`          | Signed decimal integer (same as `%d`)     | `printf("%i", -42);`          | `-42`              | Also accepts hex/oct in `scanf`.         |
+| `%u`          | Unsigned decimal integer (`unsigned int`) | `printf("%u", 3000000000U);`  | `3000000000`       | Avoids negative sign for unsigned types. |
+| `%f`          | Decimal floating point (`float`/`double`) | `printf("%f", 3.14159);`      | `3.141590`         | Default 6 digits after decimal.          |
+| `%.nf`        | Fixed decimal precision                   | `printf("%.2f", 3.14159);`    | `3.14`             | Rounds to *n* digits after decimal.      |
+| `%e`          | Scientific notation (lowercase `e`)       | `printf("%e", 1234.56);`      | `1.234560e+03`     | For compact exponential format.          |
+| `%E`          | Scientific notation (uppercase `E`)       | `printf("%E", 1234.56);`      | `1.234560E+03`     | Same as `%e` but uppercase `E`.          |
+| `%g`          | Uses `%f` or `%e` (shortest)              | `printf("%g", 0.00001234);`   | `1.234e-05`        | Chooses most compact form automatically. |
+| `%G`          | Same as `%g` but uppercase `E`            | `printf("%G", 0.00001234);`   | `1.234E-05`        | Same as `%g` but uppercase.              |
+| `%c`          | Single character                          | `printf("%c", 'A');`          | `A`                | Prints one character.                    |
+| `%s`          | String (char array)                       | `printf("%s", "C Language");` | `C Language`       | Prints null-terminated string.           |
+| `%p`          | Pointer address                           | `printf("%p", &x);`           | `0x7ffee93a2b4c`   | Prints memory address.                   |
+| `%x`          | Unsigned hex (lowercase)                  | `printf("%x", 255);`          | `ff`               | Prints hexadecimal in lowercase.         |
+| `%X`          | Unsigned hex (uppercase)                  | `printf("%X", 255);`          | `FF`               | Same as above but uppercase.             |
+| `%o`          | Unsigned octal                            | `printf("%o", 9);`            | `11`               | Prints number in base 8.                 |
+| `%%`          | Literal `%` character                     | `printf("100%% done");`       | `100% done`        | Escapes `%` symbol itself.               |
+
+
+printf() Width, Precision and Flags Modifiers:
+
+| **Specifier / Form** | **Meaning / Effect**              | **Example Code**                | **Example Output** |                                    |
+| -------------------- | --------------------------------- | ------------------------------- | ------------------ | ---------------------------------- |
+| `%10d`               | Width = 10, right-aligned integer | `printf("%10d", 123);`          | `"       123"`     | Pads with spaces on left.          |
+| `%-10d`              | Left-aligned integer              | `printf("%-10d", 123);`         | `"123       "`     | Pads spaces on right.              |
+| `%010d`              | Pad integer with zeros            | `printf("%010d", 123);`         | `"0000000123"`     | Pads with `0` instead of spaces.   |
+| `%+d`                | Always show sign                  | `printf("%+d %+d", 5, -5);`     | `+5 -5`            | Prints `+` for positives.          |
+| `% d`                | Space for positive numbers        | `printf("% d %d", 5, -5);`      | `" 5 -5"`          | Aligns signs visually.             |
+| `%#x`                | Alternate form (prefix `0x`)      | `printf("%#x", 255);`           | `0xff`             | Adds base indicator.               |
+| `%#o`                | Alternate form (prefix `0`)       | `printf("%#o", 9);`             | `011`              | Adds octal prefix.                 |
+| `%#f`                | Always include decimal point      | `printf("%#f", 5.0);`           | `5.000000`         | Keeps trailing `.000000`.          |
+| `%.3f`               | Precision = 3 decimals            | `printf("%.3f", 3.14159);`      | `3.142`            | Rounds to 3 digits after point.    |
+| `%10.3f`             | Width = 10, precision = 3         | `printf("%10.3f", 3.14159);`    | `"     3.142"`     | Space padding + rounding.          |
+| `%-10.3f`            | Left align float                  | `printf("%-10.3f", 3.14159);`   | `"3.142     "`     | Aligns left.                       |
+| `%.*f`               | Dynamic precision                 | `printf("%.*f", 4, 3.1415926);` | `3.1416`           | Precision comes from argument.     |
+| `%*.*f`              | Dynamic width and precision       | `printf("%*.*f", 8, 2, 3.14);`  | `"    3.14"`       | Width and precision both variable. |
+
+
+printf() Format Specifiers notes:
+| Concept                        | Explanation                                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| **Width**                      | Minimum number of characters printed. Output is padded if shorter.                 |
+| **Precision (for floats)**     | Number of digits after the decimal point.                                          |
+| **Precision (for strings)**    | Maximum number of characters printed. e.g. `printf("%.5s", "abcdef");` → `"abcde"` |
+| **Left vs Right alignment**    | Controlled by `-` flag.                                                            |
+| **Zero-padding**               | Controlled by `0` before width, e.g., `%05d` → `"00042"`.                          |
+| **Variable width / precision** | Use `*` to pass them as arguments dynamically.                                     |
+
+Mnemonic for Format Specfiers:
+    %[flags][width][.precision][length]specifier
+
+
+scanf() Format Specifiers: 
+| **Specifier** | **Reads into type**    | **Example Input → Variable**            | **Example Code**     | **Explanation / Notes**                                       |
+| ------------- | ---------------------- | --------------------------------------- | -------------------- | ------------------------------------------------------------- |
+| `%d`          | `int *`                | Input: `42` → `int n = 42`              | `scanf("%d", &n);`   | Reads **signed decimal** integer. Skips leading whitespace.   |
+| `%i`          | `int *`                | Input: `0x1A` → `26`                    | `scanf("%i", &n);`   | Reads decimal, octal (`0` prefix), or hex (`0x` prefix).      |
+| `%u`          | `unsigned int *`       | Input: `42` → `unsigned n = 42`         | `scanf("%u", &n);`   | Reads unsigned decimal number.                                |
+| `%f`          | `float *`              | Input: `3.14` → `float f = 3.14`        | `scanf("%f", &f);`   | Reads a float (even though constant may be `double`).         |
+| `%lf`         | `double *`             | Input: `3.14159` → `double d = 3.14159` | `scanf("%lf", &d);`  | Reads a **double** value (required!).                         |
+| `%Lf`         | `long double *`        | Input: `3.1415926535`                   | `scanf("%Lf", &ld);` | Reads `long double`.                                          |
+| `%c`          | `char *`               | Input: `A`                              | `scanf("%c", &ch);`  | Reads **exactly one character**, including spaces/newlines.   |
+| `%s`          | `char[]`               | Input: `Hello`                          | `scanf("%s", str);`  | Reads **string** until whitespace, automatically adds `'\0'`. |
+| `%p`          | `void **`              | Input: `0x7ffc1234`                     | `scanf("%p", &ptr);` | Reads a pointer (hex format).                                 |
+| `%o`          | `int *`                | Input: `17` (octal for 15)              | `scanf("%o", &n);`   | Reads **octal** integer.                                      |
+| `%x` / `%X`   | `int *`                | Input: `ff` → 255                       | `scanf("%x", &n);`   | Reads **hexadecimal** number.                                 |
+| `%ld`         | `long *`               | Input: `12345`                          | `scanf("%ld", &n);`  | Reads long integer.                                           |
+| `%lld`        | `long long *`          | Input: `1234567890123`                  | `scanf("%lld", &n);` | Reads long long integer.                                      |
+| `%hd`         | `short *`              | Input: `123`                            | `scanf("%hd", &s);`  | Reads short integer.                                          |
+| `%hhd`        | `signed char *`        | Input: `97`                             | `scanf("%hhd", &c);` | Reads into a `char` variable.                                 |
+| `%lu`         | `unsigned long *`      | Input: `4294967295`                     | `scanf("%lu", &u);`  | Reads unsigned long integer.                                  |
+| `%llu`        | `unsigned long long *` | Input: `18446744073709551615`           | `scanf("%llu", &u);` | Reads unsigned long long.                                     |
+
+
+
+Modifiers and tricks in scanf():
+| **Modifier / Syntax**            | **Example**                              | **Meaning / Use**                                                                |
+| -------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
+| **Width limit**                  | `%5s` → `scanf("%5s", str);`             | Reads at most 5 characters (prevents buffer overflow).                           |
+| **Assignment suppression (`*`)** | `%*d` → `scanf("%*d %d", &x);`           | Reads an integer but **doesn’t store it**. Useful to skip values.                |
+| **Character set (`[]`)**         | `%[A-Za-z]` → `scanf("%[A-Za-z]", str);` | Reads only specified chars until one doesn’t match.                              |
+| **Negated set (`[^]`)**          | `%[^0-9]` → `scanf("%[^0-9]", str);`     | Reads until a **digit** appears.                                                 |
+| **Literal match**                | `/` or `,`                               | Example: `scanf("%d/%d", &day, &month);` reads `12/05`.                          |
+| **Whitespace behavior**          | `%c` vs `%s`                             | `%s` skips whitespace, `%c` doesn’t.                                             |
+| **`%n` (special)**               | `scanf("%d%n", &x, &count);`             | Stores **number of characters read** so far into `count`. Doesn’t consume input. |
+
+
+Quick Comparison: printf vs scanf
+
+| **Aspect**     | **`printf`**                          | **`scanf`**                                  |
+| -------------- | ------------------------------------- | -------------------------------------------- |
+| **Purpose**    | Output (writes to stdout)             | Input (reads from stdin)                     |
+| **Specifiers** | Describe **how to print**             | Describe **how to interpret** input          |
+| **Width**      | Minimum output width                  | Maximum input width                          |
+| **Precision**  | Digits after decimal / chars to print | **Not used** except in `%[ ]` patterns       |
+| **`*` use**    | Dynamic width / precision             | Skips input field                            |
+| **Whitespace** | Printed literally                     | Skips automatically except for `%c` and `%[` |

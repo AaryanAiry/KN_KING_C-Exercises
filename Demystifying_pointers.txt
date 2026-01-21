@@ -1,0 +1,24 @@
+C does not care about addresses or values. It cares only
+about TYPES.
+
+* and & are operators that move you up or down pointer levels.
+
+An expression has to have matching pointer levels on left-hand side and
+the right-hand side to be correct after applying operators. 
+
+| Level | Type      | Meaning                       |
+| ----- | --------- | ----------------------------- |
+| 0     | `int`     | actual value                  |
+| 1     | `int *`   | pointer to value              |
+| 2     | `int **`  | pointer to pointer            |
+| 3     | `int ***` | pointer to pointer to pointer |
+
+| Operator | Effect on type      |
+| -------- | ------------------- |
+| `&x`     | adds one `*`        |
+| `*p`     | removes one `*`     |
+
+The above are only true for EXPRESSIONS 
+Declarations such as int *p = &x; are just to convey to the 
+compiler that the variable is a pointer.
+

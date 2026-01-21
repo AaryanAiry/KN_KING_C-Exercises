@@ -1,0 +1,1320 @@
+Operator Precedence:
+| Precedence (high → low) | Category                  | Examples                                                       |    |   |
+| :---------------------- | :------------------------ | :------------------------------------------------------------- | -- | - |
+| 1                       | Postfix                   | `expr++`, `expr--`, `()`, `[]`, `.` , `->`                     |    |   |
+| 2                       | Unary                     | `++expr`, `--expr`, `+`, `-`, `!`, `~`, `*`, `&`, `sizeof`     |    |   |
+| 3                       | Multiplicative            | `*`, `/`, `%`                                                  |    |   |
+| 4                       | Additive                  | `+`, `-`                                                       |    |   |
+| 5                       | Shift                     | `<<`, `>>`                                                     |    |   |
+| 6                       | Relational                | `<`, `<=`, `>`, `>=`                                           |    |   |
+| 7                       | Equality                  | `==`, `!=`                                                     |    |   |
+| 8                       | Bitwise AND               | `&`                                                            |    |   |
+| 9                       | Bitwise XOR               | `^`                                                            |    |   |
+| 10                      | Bitwise OR                | `                                                              | `  |   |
+| 11                      | Logical AND               | `&&`                                                           |    |   |
+| 12                      | Logical OR                | `                                                              |    | ` |
+| 13                      | Conditional (ternary)     | `?:`                                                           |    |   |
+| 14                      | Assignment                | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, ` | =` |   |
+| 15                      | Comma                     | `,`                                                            |    |   |
+
+Operator Associativity:
+|  Precedence Level  |  Category / Operators                                                                                         |  Associativity  |  Notes / Typical Use                                                                  |
+|-------------------:| ------------------------------------------------------------------------------------------------------------- |-----------------| ------------------------------------------------------------------------------------- |
+|       1 (Highest)  | `()` `[]` `.` `->` `++` (postfix) `--` (postfix)                                                              |  Left → Right   | Function call, array subscript, structure member access, postfix increment/decrement. |
+|                 2  | `++` (prefix) `--` (prefix) `+` (unary) `-` (unary) `!` `~` `(type)` `*` (dereference) `&` (address) `sizeof` |  Right → Left   | Unary operations, casts, size queries.                                                |
+|                 3  | `*` `/` `%`                                                                                                   |  Left → Right   | Multiplicative operators.                                                             |
+|                 4  | `+` `-`                                                                                                       |  Left → Right   | Additive operators.                                                                   |
+|                 5  | `<<` `>>`                                                                                                     |  Left → Right   | Bitwise shifts (left/right).                                                          |
+|                 6  | `<` `<=` `>` `>=`                                                                                             |  Left → Right   | Relational comparisons.                                                               |
+|                 7  | `==` `!=`                                                                                                     |  Left → Right   | Equality/inequality comparisons.                                                      |
+|                 8  | `&`                                                                                                           |  Left → Right   | Bitwise AND.                                                                          |
+|                 9  | `^`                                                                                                           |  Left → Right   | Bitwise XOR.                                                                          |
+|                10  | `                                                                                                             |  Left → Right   | Bitwise OR.                                                                           |
+|                11  | `&&`                                                                                                          |  Left → Right   | Logical AND.                                                                          |
+|                12  | `||'                                                                                                          |  Left → Right   | Logical OR.                                                                           |
+|                13  | `?:`                                                                                                          |  Right → Left   | Ternary conditional operator.                                                         |
+|                14  | `=` `+=` `-=` `*=` `/=` `%=` `<<=` `>>=` `&=` `^=` `='                                                        |  Right → Left   | Assignment and compound assignment.                                                   |
+|       15 (Lowest)  | `,`                                                                                                           |  Left → Right   | Comma operator (evaluates left to right).                                             |
+    
+    
+All binary arithmetic operators(+,-,/-%,*), postfix (++, --)are left-associative
+    So i * j / k is equivalent to (i * j) / k
+
+The unary operators, assignment operators(=, +=, -=, *=, /=, %=, etc), prefix(++,--) are right associative
+    So - +i is equivalent to - (+i)
+    &  i = j = k = 0; is the same as i = (j = (k = 0));
+
+In C, 0 is false whereas non-zero is true
+
+The / and % operators require special care:
+    For /, if both operands are integers, the / operator truncates the result by dropping 
+    the fractional part. Example: 1/2 = 0 (and not 0.5).
+
+    For %, it requires both operands to be integers else the program wont compile
+
+    Using zero as operand for either causes undefined behavior.
+
+    When operands are -ve:
+        C89 std says that if either operands are negative then the result of / 
+        (division) must be rounded either up or down. 
+        Example: -9/7 = -1 or -2
+
+        C89 also says that if either operands are negative then the result of %
+        (remainder) depends on the implementation.
+        Example: -9 % 7 could be -2 or 5 depending on the implementation.
+
+        In C99 on the other hand, result of division is always truncated towards 0
+        Example: -9/7 = -1
+
+        And in C99 the value of i % j has same sign as i
+        Example: -9 % 7 = -2
+An Lvalue is an expression that refers to a memory location. For example: int x = 10;
+x is an L value. Lvalues [Left values] cannot be expressions or constant, they 
+HAVE to be variables.
+
+v += e is not always equivalent to v = v+e. When v has a "side effect":
+Example: a[i++] += 2 is not same as a[i++] = a[i++] +2
+
+printf() returns the number of characters in it.
+Example: int x = printf("Hello"); makes the value of x=5 because the length of Hello is 5
+It prints a negative value in case of printing error.
+
+scanf() returns the number of matched inputs
+Example: scanf("%d %d",&a,&b) If you enter 10 2 it returns 2(both matched) 
+if you enter 10 abc then it returns 1(only one matched)
+
+C follows the rule that an else clause belongs to the nearest if statement that
+hasn't already been paired with an else.
+
+_Bool is just an unsigned integer type, although it can only be assigned 0 or 1.
+Incase a non-zero value is assigned it assumes it to be 1. So, _Bool flag = 5 is
+assigned as flag = 1;
+
+The logical NOT operator ! in C turns any non-zero value into 0 and 0 into 1. 
+So, int i = 5; then !i = 0
+
+&& is logical AND. It returns 1 (true) if both operands are non-zero, else 0 (false).
+|| is logical OR. It returns 1 (true) if at least one operand is non-zero, else 0 (false).
+
+In C, || uses short-circuit evaluation, which means:
+    If the first operand is true, the second operand is not evaluated.
+
+for(;;) is equivalent to while(true) and can be used to create infinite loops.
+
+The C standard doesn’t fix exact sizes — it only defines minimum ranges:
+    short ≥ 16 bits
+    int ≥ 16 bits
+    long ≥ 32 bits
+    long long ≥ 64 bits
+
+To force the compiler to treat a constant as a long integer, just follow it with
+the letter L (or l):
+    15L 0377L Ox7fffL
+
+To indicate that a constant is unsigned. put the Ietter U (or u) after it:
+    15U 0377U Ox7fffU
+
+L and u may be used in combination to show that a constant is both long and
+unsigned: OxffffffffUL. (The order of the L and U doesn't matter nor does
+their case)
+
+The behavior when integer overflow occurs depends on whether the operands are signed
+or unsigned. In case of signed, the behavior is undefined, whereas for unsigned the 
+result is defined: we get the correct answer modulo 2^n where n is number of bits
+used to store the result. For example: Adding 1 to 65536 gets 0.
+
+In case of unsigned integers, specifers: u,o,and x can be used:
+    o indicates octal notation, u indicates decimal and x indicates hexadecimal
+
+C provides three floating types, corresponding to different floating-point formats:
+    float           Single-precision floating-point [6 digit precision]
+    double          Double-precision floating-point [15 digit precision]
+    long double     Extended-precision floating-point
+
+C treats characters as small integers. In ASCII character codes rangefrom 0000000 
+to 1111111 as integers from 0 to 127. a = 97, A = 65, 0 = 48 and '' = 32
+
+To convert lowercase to uppercase: ch = ch - ('a' - 'A'); b(98) -> B(66) sub 32 
+To convert uppercase to lowercase: ch = ch + ('a' - 'A'); B(66) -> b(98) add 32
+
+To read and write single characters getchar and putchar fucntions must be used
+as they are faster than scanf and printf functions. 
+    getchar returns a int value rather than a character 
+
+Be careful when mixing getchar and scanf in same program, because scanf has a 
+tendency to leave behind characters that it has peeked at but hasnt read, including
+the newline character.
+
+C allows to combine basic types like int floating point and even characters in a
+single expression. So if you try to add a 16 bit short to a 32 bit integer, the 
+compiler first converts the 16bit short to 32 bits the does the addition. These 
+kinds of type conversion performed by the compiler are called implicit type 
+conversion.
+
+Since float in  C is IEEE 754 single precision gives:
+    1 sign bit, 8 exponent bits and 23 fraction (mantissa) bits
+    Therefore any int value converted to float can only be as big as 2^24 or
+    16 million, else there would be a loss of precision in the int value.
+
+When a signed operand is combined with a unsigned operand, the signed operand is
+converted to an unsigned value. This conversion involves addition or subtraction of
+a multiple of n+1 where n is largest representable value of unsigned type. This 
+rule can cause errors.
+    Example: int i has value -10 and unsigned int variable u has value 10. If we 
+    compare the values using < operator we might expect to get result 1 or true.
+    BUT, before the comparison, i is converted to unsigned but since a negative 
+    number can't be represented as an unsigned integer the converted value WON'T
+    be -10 but instead the value 4,294,967,296 is added (assuming 4 billion is 
+    the largest unsigned int value) giving it a converted value of 4,294,967,286
+    Thus the comparison might produce 0 ir cause errors.
+
+Usual arithmetic conversion doesn’t apply to assignment in C. So, expression on the
+right side of assignment is converted to the type of variable on left side. 
+
+C gives each integer type an "integer conversion rank":
+    1. long long int, unsigned long long int
+    2. long int, unsigned long int
+    3. int, unsigned int
+    4. short int, unsigned short int
+    5. char, signed char, unsigned char
+    6. _Bool
+
+Cast operator takes precedence over *. So (long) i*j works but (long) (i*j) 
+doesn't because the integer overflow would have already occurred by the time of the
+cast.
+
+Type definition allows to set up types and it is a convention to capitalize the 
+first letter of the type name. Example: typedef int Bool; Now Bool can be used as 
+in the same way as built in type names like: Bool flag; which would be same as an
+int flag.
+
+C library itself uses typedef to create names for types that may vary over different 
+C implementations, these types have names that end with _t such as ptrdiff_t,
+size_t and wchar_t. 
+
+In C99, the header <stdint.h> uses typedef to define names for integer 
+types with a particular number of bits. Using this makes programs more portable.
+
+sizeof operator is used to determine how much memory is required to store values 
+of a particular type. Used as: sizeof(type-name) and the value of this expression 
+is an unsigned integer representing number of bytes required to store the type-name
+
+A hexadecimal floating constant begins with 0x 0X and must contain an exponent, 
+which is preceded by letter P or p. Exponent may have a sign and the constant 
+may end with f, F, l, L. The exponent is expressed in decimal, but represents 
+a power of 2, not a power of 10.
+    For example: 0x1.Bp3 represents 1.6875 x 2^3. The hex digit B corresponds to 
+    bit pattern 1011. B occurs right to right of period, so each 1 bit represents a
+    -ve power of 2, summing these powers of 2: (2^-1 + 2^-3 + 2^-4) yields .6875
+
+C stores two dimenional arrays in row-major order, with row 0 first, then row 1 and 
+so on.
+
+C99 features designated initializers that can be used to initialize only a few 
+elements of the array while assigning default values to all other elements.
+    Example: int a[15] = ([2] = 29, [9] = 7); sets elements at 15 and 9 to 29 and 7
+    while assigning all other values to 0. The number in brackets is called the 
+    designator
+    For 2d arrays, it would look like: int[5][9] = ([2][3] = 4)
+
+
+Multidimensional arrays play a lesser role in C than in other languages because it 
+provides a more flexible way to store Multidimensional data: Arrays of pointers.
+
+If an initializer isnt large enough to fill an array, the rest values are set to 0.
+
+If a designator appears, it forces the next element to be the one represented by The
+designator even if it has already been initialized
+    Example: int a[] = (4, 9, 1, 8, [0] = 5, 7) changes the array to:
+                       (5, 7, 1, 8)
+
+C99 doesn’t allow a goto statement to bypass the declaration of a variable-length 
+array because the memory used to store a variable length array is usually allocated
+when the declaration of the array is reached during program execution. If goto were 
+to bypass the declaration: It could result in the program accessing elements of 
+array that were never allocated in the first place.
+
+The return type of a function is int by default.
+
+The value returned by a non-void function can always be discarded if its 
+not needed. An example of this is the printf() statement, which normally
+returns the number if characters it prints, but as it is normally written:
+    printf("Words"); the return value is discarded unless it was stored in
+    a variable: int l = printf("Words"); //stores the no. of chars in 
+    "Words" = 5.
+
+To make it clear that we're deliberately discarding the return value of a 
+function, C allows to put (void) before the call therefore casting the 
+return value into void i.e. throwing it away.
+    Example: (void) printf("Words");
+
+When a function is called before being defined (called in main but 
+defined after..) the compiler performs default argument promotions by 
+implicit declaration of the function and hopes for the best.
+    For Example: In the code:- 
+            double x = 3.0;
+            int square = square(x);
+        The compiler assumes that the function square takes a double
+        argument i.e. default argument promotion.
+            
+To solve call-before-definition issue, C provides: Function Definition
+    Function Definition provides the compiler with a brief glimpse at 
+    a function whose full definition will appear later. It looks like:
+        return-type function-name (parameters) ;
+    Example: double average(double a, double b); /*DEFINITION*/
+
+Argument names can be ignored, in which case they are called:
+funtion prototypes. Although it's best not to omit parameter name, since
+they help document the purpose of each parameter and remind the order in
+which they must appear when the function is called.
+    Example: double average(double, double);
+
+C99 has adopted the rule that: Either a declaration or a definition of 
+a function has to be present prior to any function call. Thus, calling 
+a function for which the compiler hasn't yet seen a declaration or 
+definition is an error.  
+
+Parameters are dummy names that appear in function definitions and 
+represent the values to be supplied when a function is called.
+Arguments are the expressions that appear in function calls.
+
+In C, arguments are passed by value. So, when a function is called, the
+value of the argument is assigned to the corresponding parameter and any
+changes made to the parameter during the execution of the function, don't 
+affect the argument. Each parameter behaves like a variable that has been
+initialized to the value of the matching argument.
+
+C allows function calls where types of arguments don't match the types 
+of the parameters. The rules about how they are converted depend on 
+whether or not the compiler has seen a prototype for the function prior
+to the call or not:
+    Case 1: Compiler has encountered a prototype prior to call:
+        Value of each argument is implicitly converted to type of 
+        corresponding parameter as if by assignment. 
+        For example: If an int argument is passed to a function expecting
+        a double, it is converted to double automatically.
+    
+    Case 2: Compiler has NOT encountered a prototype prior to call:
+        Compiler performs default argument promotions:
+            1) float converted to double 
+            2) integral promotions convert short & char to int.
+
+
+Functions may take 1D arrays as arguments but an additional argument
+needs to be specified to supply the length of the array.
+    For example: int sumArray(int a[], int n); -- the value is n is 
+    treated as being the length of the array. This is called a VLA 
+    parameter (Variable-length Array parameters)
+    Although functions can also be written as:
+        int sumArray(int n, int a[n]); OR
+        int sumArray(int n, int a[*]); 
+
+Since a function has no way to check that we've passed it the correct 
+array length, we can get away with telling the function that the array is 
+smaller than it really is.
+
+A function is allowed to change the elements of an array parameter, and 
+the change is reflected in the corresponding argument. 
+    For Example: A function can be used to modify the elements of an 
+    array to all store 0.
+
+For 2d arrays, the function definition looks like:
+    int sumOf2DArrays( int a[][LEN], int n )
+    So, an arbitrary number of columns cannot be passed in a function,
+    though that can solved through the use of array of pointers.
+
+'static' keyword can be used in the declaration of array parameters.
+    Example: int sumArray(int a[static 3], int n);
+    where the keyword static means that:
+        "it must point to atleast 3 elements"
+    It helps the compiler to generate faster instructions for accessing
+    the array. Though, for Multidimensional arrays, the static can only 
+    be used for the first dimension.
+
+C99 provides compound literals: An unnamed array that's created "on the
+fly" by simply specifying which elements it contains.
+    Example: total = sumArray( (int []) {3, 0, 3, 4, 1}, 5) for a 
+    function with definition: int sumArray(int a[], int n); 
+
+Compound literals may contain designated initializers.
+    Example: total  = sumArray(int [8] {6,8,9}, 5); 
+    where the every element other than the ones initialized are defaulted
+    to 0. So the array is stored as: [6,8,9,0,0,0,0,0,0,0]
+
+Void functions can have empty return statements to return control out
+of a function in a specific case. 
+    Example: void printInt( int i){
+        if(i < 0) return; //never print a negative value
+        printf("%d", i);
+    }
+
+Omitting the return type of a function is illegal in C99, but Omitting
+void in main's parameter list is legal, though not advised.
+
+The value returned by main is a status code that -- in some OS'es can be
+tested when the program terminates. main should return 0 if the program
+terminates normally, and abnormally otherwise.
+
+It is a good practice to make sure that every C program returns a status 
+code even if there are no plans to use it.
+
+exit function is the same as a return function, in that, it can be used
+to terminate a program and passes a status code. Example: exit (0);
+or exit(EXIT_SUCCESS); and exit(EXIT_FAILURE);
+
+EXIT_SUCCESS and EXIT_FAILURE are macros defined in the <stdlib.h> header
+which exit() is also a part of.
+
+The difference between exit and return is that, exit causes program 
+termination regardless of which function calls it, whereas the return 
+function terminates only when it appears in the main function.
+
+C allows recursion but isn't used often 
+
+C allows for the use of function name that aren't followed by parenthesis
+as the compiler treats a function not followed by parenthesis as a pointer 
+to a function.
+
+The reason why C allows for the first dimension in an array parameter to
+be left unspecified but not the other dimensions is because in C, when an
+array is passed to a function, the function is given a pointer to the 1st
+elements in the array. 
+    Suppose a 1D array is passed to a function, when we write: a[i] = 0;
+    the compiler generates instructions that  compute the address of a[i]
+    by multiplying i by the size of an array element and adding the result
+    to the address that'a' represents(the pointer passed to the function).
+    This calculation does NOT depend on the length of array 'a', which 
+    is why we can omit it when defining the function.
+
+    In the case of multidimensional arrays, C stores arrays in row-major 
+    order, with the elements in row 0 stored first then row 1 and so on.
+    Suppose 'a' is a 2D array parameter: a[i][j] = 0; then the compiler
+    generates instrucitons to do the following:
+        1) Compute the starting address of row i by multiplying i by the 
+           number of columns in the array (the length of the second 
+           dimension), then multiplying the result by the size of each 
+           element.
+        2) Add this value to the address that 'a' represents (the pointer 
+           to the first row), producing the address of row i.
+        3) Within that row, compute the offset of column j by multiplying 
+           j by the size of each element.
+        4) Add this offset to the starting address of row i to obtain the 
+           address of a[i][j].
+
+    Notice that steps (1) and (2) require knowing the number of columns 
+    in the array. Without this information, the compiler wouldn’t know 
+    how far to advance to reach the beginning of row i. For this reason, 
+    when declaring multidimensional array parameters in C, all dimensions 
+    except the first must be specified.
+
+
+Section 9: functions remaining still
+
+Section 10: Program Organization
+
+I] Local variables are variables declared in the body of a function, which is then said 
+to be local to that function. They have the properties:
+    1) Automatic storage duration: Storage duration of a variable is the portion of 
+    program execution during which the storage of for the variable exists. Storage for a 
+    local variable is allocated "automatically" when the enclosing function is called and 
+    deallocated when the function returns, so the variable is said to have automatic 
+    storage duration. A local variable does NOT retain its value when its enclosing 
+    function returns, and there's no guarantee that variable will still hve its old value.
+
+    2) Block scope: The scope of a variable is the portion of the program in which the 
+    variable can be referenced. A local variable has block scope whicch means that it is
+    visible from its point of declaration to the end of the enclosing function body.
+
+Static Local Variables: Adding the word static to the declaration of a local variale 
+causes it to have static storage duration instead of automatic storage duration. Therefore,
+a variable with static storage duration retains its value throughout the execution of the 
+program because that variable occupies the same memory location throughout the execution 
+of the program. It still has block scope. 
+    Static local variables can be a way to hide data from other function but still retain
+    it for future calls of the same function
+
+Parameters: Same properties -- Automatic Storage Duration and Block scope
+    Only difference between a parameter and a local variable is that each parameter is 
+    initialized automatically when a function is called.
+
+External Variables: Variables that are declared outside of the body of any function
+Also called Global Variables. Their properties are:
+    1) Static storage duration: Just like static local variables, external variables 
+    retain their values indefinitely.
+    2) File scope: It is visible from its point of declaration to the end of the 
+    enclosing file. So, an external variable can be accessed and modified by all functions
+    that follow its declaration.
+
+External Variables can be used to implement a STACK in C, even 
+though, stacks are an abstract concept and not a C feature.
+
+It is better for functions to communicate through parameters 
+rather than by sharing variables because:
+    i. If we change an external variable, we'll have to check
+    every function in the file to see how the change affects it.
+    ii. If an external variable is assigned an incorrect value,
+    it might be difficult to identify the guilty function.
+    iii. Functions that rely on external variables are hard to 
+    reuse in other programs.
+
+Chapter 11: Pointers--
+
+In computers main memory is divided into bytes with each byte
+capable of storing 8 bits each of info. Each byte has a unique 
+address to distinguish it from other bytes in memory. 
+For n bytes, there are 0 to n-1 addresses 
+
+C executable program consists of both code(Machine instructions)
+and data (varaiables). Each variable occupies one or more 
+bytes of memory. 
+
+Although addresses are represented by numbers, their values
+are often too large to fit into integers, so we can't 
+necessarily store them in ordinary integer variables. We can, 
+however store them in special pointer variables which are
+guaranteed to fit them [Max size = 2^64 = 18 quintillion]
+
+int *p; declaration states that the pointer p is capable of 
+pointing to OBJECTS of type int [Not necessarily just variables
+but OBJECTS, since a pointer might point to an area of memory
+that doesnt belong to a variable].
+
+C provides a pair of operators designed specifically to use with
+pointers:
+1. Use & (address) operator to find the address of a variable
+2. Use * (indirection) operator to gain access to he object 
+that the pointer points to.
+For example: int x;
+int *p = &x; means that the pointer p points to the address of
+the variable x.
+
+Declaring a pointer as *p sets aside space for a pointer but 
+doesn't make it point to an object. To make it point to an object,
+& or address operator needs to be used.
+
+The indirection operator * is just the inverse of & and vice versa. 
+So, writing: j = *&i; is the same as j = i; where i is an int
+variable.
+
+In the declaration: int *p = &i; the * is NOT the indirection operator.
+Instead it helps informing the compiler that p is a pointer to int. But,
+when * is used as a unary operator in: *p = &i; IT IS WRONG, because
+it assigns the address of i to the object that p points to.
+
+In a declaration, * means: "p is a pointer to int variable x"
+    Example: int *p = &x; //declaration
+Whereas, in a statement, * means "go to the location pointed to by p"
+    Example: *p = &x; //WRONG!
+    Because, *p means "the thing that p points to"
+    and &x is an address. So this is trying to store an address inside 
+    an int, since *p is an int.
+    
+To declare a pointer:                          int *p;
+To create a pointer to a variable:             int *p = &x;
+To make p point to x:                          p = &x;
+To change the value stored at address of x:   *p = 10;
+
+As %d is the input for int, the pointer equivalent is: %p and 
+it expects a void* value written as: (void *)p
+
+Failing to pass a pointer to a function that expects it can have
+disastrous results. For Example: 
+decompose(double number, long *int_part, double *frac_part) takes
+a decimal value and decomposes it into integers and double parts
+The function is called as: decompose(3.14159, &i, &d); 
+If instead of pointers the actual values are passed, the function would
+treat the values as though they were pointers and it will attempt to 
+change unkown memory locations.
+
+When we call a function and pass it a pointer to a variable we assume
+that the function will modify the variable. Though it is possible that
+a function needs to merely examine the value rather than changing it.
+To document that a function won't change an object whose address is 
+passed to the function, 'const' is used
+Example: void function(const int *p){}
+This indicates that p is a pointer to a  "constant integer" and 
+attempting to modify *p will be detected by the compiler.
+
+void f(const int *p) does NOT mean that f can't modify but it 
+says that f can't change the integer that p points to. It doesnt
+prevent f from changing p itself.
+    Example: void f(const int *p){
+        int j = 10;
+        *p = 0; //WRONG
+        p = &j //LEGAL
+    }
+Since arguments are passed by value, assigning p a new value,
+by making it point somehwere else will have no effect outside
+the function.
+
+void f(const int *p) protects the object that p points to
+void f(int * const p) protects p itself
+
+Functions can also return pointer values, an example is a function that
+takes in pointers to two numbers and returns the one which is larger.
+Example: int *max(int *a, int *b); which returns a int pointer.
+
+Never return a pointer to an automatic local variable:
+int *f(void){
+    int i;
+    ...
+    return &i;
+}
+The variable i doesnt exist once f returns so the pointer to it will be
+invalid.
+
+It isn't necessary that all pointers are addresses, pointers may be 
+"offsets" rather than complete addresses. For example Intel x86 family
+CPU's can execute programs in several modes. THe 8086 processor used 
+the real mode where addresses were represented by 16 bit numbers (offset) 
+and fsometimes by 2 16-bit numbers 
+
+In C, when a array is a parameter to a function, the compiler automatically
+converts the array to pointer i.e when an array is a parameter to a function 
+only a pointer is passed to the function and this is called array decay 
+
+When pointers point to array elements, C allows us to perform arithmetic
+-- addition and subtraction on the pointers which leads to alternative
+ways of proceessing arrays in which pointers take the place of array 
+subscripts.
+
+Pointing to arrays: 
+    int a[10]; *p;
+    p = &a[0];
+Now we can access a[0] through p.
+By performing pointer arithmetic on p we can access other elements
+of array a.
+
+C supports 3 forms of pointer arithmetic:
+1. Adding an integer to a pointer
+2. Subtracting an integer from a pointer
+3. Subtracting one pointer from another
+
+1] Adding an integer to a pointer:
+    int a[10], *p, *q, i;
+    If p points to an array eleement a[i]
+    adding an integer j to a pointer p yields 
+    a pointer to element a[i+j]
+
+2] Subtracting an int from pointer
+    If p points to a[i] then p-j points to
+    a[i-j]
+
+3] Subtracting one pointer from another
+    When one pointer is subtracted from another,
+    the result is the distance between the pointers
+    measured in array elements.
+
+Performing arithmetic on a pointer that doesnt point to an array 
+element causes undefined behavior. The effect of subtracting one
+pointer from another is undefined unless both point to same 
+array elements.
+
+Pointers can be compared using relational operators <,<=, >=,> 
+and equality operators (== and !=). It is only meaningful when 
+both pointers point to elements of same array. Outcome 
+depends on the positions of the two elements of same array.
+
+For: 
+    p = &a[8];
+    p = &a[2];
+        The value of: p <= q is 0 (False)
+        and value of p >= q is 1 (True)
+
+It is legal for a pointer to point to an element within an array 
+created by a compound literal. 
+Compound literal is a C99 feature that can be used to create
+an array with no name. Consider following example:
+    int *p = (int []){3, 0, 3, 4};
+    In the above example p points to the first element
+
+Pointers can be used for array processing too, by allowing to
+visit elements of the array by repeatedly increasing A
+pointer variable. It is safe to use element a[N] in a
+0 to N-1 loop when the array contains N elements eventhough a[N]
+doesn't exist in an array of length N.
+
+Often *(indirection) and ++ operators are combined in statements
+that process array elements such as:
+    *p++ or *(p++): Value of expression is *p before increment
+    (*p)++: Value of expression is *p before increment
+    *++p or *(++p): Value of expression is *p after increment
+    ++*p or (++)*p: Value is *p after increment
+
+The name of an array can be used a a pointer to the first element
+in the array. So for an array: int a[10];
+    Using a as a pointer points to a[0]:
+        a* = 7; //changes a[0] to 7
+This makes it easier to write loops tha step through an array:
+    for(p = a; p < a; p++){}
+
+Although an array name can be used as a pointer, it is not
+possible to assign it a new value. Attempting to make it
+point somewhere else other than the first element is an error
+Example: while(*a != 0)
+            a++;
+
+When passed to a function, an array name is treated as a pointer
+    For example: int find_largest(int a[], int n){}
+    If we call find_largest(b, N);, it causes a pointer to first
+    element of array b to be assigned to a, the array itself IS
+    NOT copied.
+This has some important consequences:
+    1. Ordinarily, a variable passed to a function copies its value
+       and thus any changes made to the parameter don't affect the 
+       variable. BUT, an array used as a function argument is NOT
+       protected against change, since no copy is made of the array itself,
+    2. The time required to pass an array to a function doesn’t depend on
+       its size.
+    3. An array parameter can be simply declared as a pointer:
+        int find_largest(int a*, int n){}
+       Declaring a to be a pointer is equivalent it to be an array.
+       Although declaring a parameter to be an array is the same as
+       declaring it to be a pointer, the same is not true for variables:
+        int a[10]; causes compiler to set aside 10 integer space while
+        int *a causes it to allocate space for a pointer variable.
+    4. A function with an array parameter can be passed an array slice.
+        Suppose the function find_largest wants to find the largest in 
+        only a portion of the array not the whole, we can do it as:
+            largest = find_largest(&a[5], 10);
+            when calling the function by passing the address where you
+            want to start as well as the number of elements to check.
+
+Just as pointers can point to elements of 1D arrays, they can also
+point to elements of multidimensional arrays:
+    Since C stores 2D arrays in row-major order [Elements of row 0
+    come first followed by 1 then 2 and so forth.] This can be used
+    to visit every element in the multidimensional array
+
+Consider a 2D array: int a[3][4]; Looping through this array:
+1. Indexing version:
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 4; j++)
+            sum += a[i][j];
+
+2. Pointer version:
+    for (int *p = &a[0][0]; p < &a[0][0] + 12; p++)
+        sum += *p;
+
+The pointer array loop begins with pointer p pointing to a[0][0]
+and successive increments of p make it point to a[0][1] and so 
+on, until it reaches a[0][num_colmns-1] after which incrementing it
+make it point to a[1][0]
+
+Although using indexing is better for readability and also 
+safety, pointer version does offer more low-level control and
+generic code applcations:
+    Since indexing requires knowing dimensions of array, and 
+    pointers don't, they are better for generic functions:
+         void f(int a[][4], int rows) becomes:
+         void f(int a*, int n);
+
+Consider the array: int a[num_rows][num_cols];
+    Using the name of a multidimensional array as a pointer,
+    a is NOT a pointer to a[0][0] instead it is a pointer to 
+    a[0]. When used as a pointer a has type:
+        int (*)(num_colmns) [pointer to int array of length num_colmns] 
+
+This can be used to trick the compiler into thinking that a multidimensional
+array is a 1D array. For example: Using first_largest(int *a, int rows)
+to work on a 2D array:
+    find_largest(2d_array, num_rows*num_cols) DOES NOT work because the type of
+    2d_array is: int (*)[num_colmns] but find_largest expects int*
+    The correct call is:
+        find_largest(a[0][0], num_rows*num_colmns);
+
+The reason why we can pass a[0] to find_largest and not just a is because 
+eventhough they point to the same address, a has the wrong type for the function.
+WHen used as a function argument, it is a pointer to an array but find_largest
+is expecting a pointer to an integer, but a[0] has type int * so it is an
+acceptable argument. 
+
+Pointers are allowed to point to elements of variable-length arrays. When a 
+VLA has more than one dimension the type of pointer depends on length of each
+dimension except the first.
+    int a[m][n];
+    int (*p)[n];
+
+In C, i[a] is the same as a[i], because the compiler treats i[a] as *(i+a) which
+is the same is *(a + i). Pointer addition is commutative. But *(a+i) is equivalent
+to a[i].
+
+
+Chapter 13: Strings
+C treats strings as just character arrays in which a special character: the null character
+marks the end of. When a C compiler encounters a string literal of length n in a program
+, it sets aside n+1 bytes of memory for the string, containing the string characters as well
+as a extra character - the null character to mark the end of the string. So, abc is 
+stored as a b c \0.
+
+The null character is a byte whose bits are all zero and is represented by \0 escape sequence.
+
+Since a string is stored as an array, the compiler treats it as a pointer of type char *. So both
+printf and scanf of type char* as their first argument. 
+
+A string containing a single character is NOT the same as a character constant. The string "a" is
+represented by a pointer to a memory location that contains the character a followed by a null
+character. Whereas the character constant 'a' is represented by an integer.
+
+C doesn't provide a special string type for declaring string variables instead C allows any
+one-dimensional character array to store a string understanding that the string is terminated
+by a null character.
+
+If an initializer is too short to fill the string variable, in that case the compiler adds extra 
+null characters
+    For example: char date[9] = "July 2" will be stored as 'J' 'u' 'n' 'e' ' ' '1' '4' '\0' '\0'
+
+char date[] = "June 14";
+char *date = "June 14";
+In the array version the characters stored in date can be modified, like array elements while
+in the pointer version, it points to a string literal and it shouldnt be modified.
+
+The format to make a pointer p point to a string variable is:
+    char str[STR_LEN + 1], *p;
+    p = str;
+
+C offers scanf and puts to write strings and scanf and gets to read 
+them. scanf stops reading at a whitespace or tab or \n character but
+gets does not skip whitespace and reads until it finds a new-line
+character.
+
+Both scanf and gets are risky because they have no way to detect when 
+a character array is full and it may try to store characters past 
+the end of the array causing undefined behavior. Often input functions
+are written by yourself as a programmer by considering the following:
+    Should the input function skip whitespace before the beginning to store the string?
+    What character must stop the function from reading?
+    Is this stopping character stored in string or discarded?
+    What does the function do if the input string is too long? Discard extra or else?
+
+Consider the function:
+    char *strConcat(char *s1, char *s2){
+        char *p = s1;
+
+        while( *p != '\0')
+            p++;
+        while ( *s2 != '\0'){
+            *p = *s2;
+            p++;
+            s2++;
+        }
+        *p = '\0';
+        return s1;
+    }
+    In the above function the second while loop can be replaced with
+    while(*p++ = *s2++) and it would still work. These are idioms in c
+    They would work because:
+        1. Any non zero value - negative or positive inside a while
+           loop is considered as 'true'.
+        2. Assignment is an expression in c
+            So, while(x = 5) assigns x to 5 as well as tests
+            whether 5 is non-zero aka 'true'.
+        3. Post increment happens after use.
+
+Arrays of Strings are defined as 2d array of characters:
+    char planets[][8] = {"Mercury", "Venus", "Earth", "Mars", 
+                        "Jupiter", "Saturn", "Uranus", "Neptune"};
+But this kind wastes space as only some strings are long enough to fill
+the entire row of the array which is then padded automatically with \0.
+
+To solve the waste issue of arrays of strings where the strings each have
+different lengths: small and long, we need a "ragged array" which is not
+provided by C but can be simulated by creating an array whose elements are
+pointers to strings:
+    char *planets[] = {"Mercury", "Venus", "Earth", "Mars", 
+                       "Jupiter", "Saturn", "Uranus", "Neptune"};
+Now each element of planets is a pointer to a null-terminated string and there
+are no wasted characters. To access the characters we can just subscript the array
+For example: planets[i][0] gives us the first element of each string
+
+Command line arguments such as $ls -l can be accessed in C and are called 
+'program parameters' in C. To obtain access to these command-line arguments,
+we must define main as a function with 2 parameters, which are named: 
+argc and argv: int main(int argc, char *argv[]);
+    argc or argument count is the number of command line arguments including 
+    name of the program itself.
+    argv or argument vector is an array of pointers to the command line
+    arguments which are stored in string form.
+
+argc[0] points to the name of the program, while argv[1] through argv[argc-1]
+point to the remaining command-line arguments.
+
+argv has one additional element, argv[argc] which is always a null pointer - 
+which is a special pointer that points to nothing. The macro NULL represents a
+null pointer.
+
+So, if the user enters the command: ls -l strings.c then:
+    argc will be 3
+    argv[0] will point to a string containing the program name
+    argv[1] will point to the string "-l" 
+    argv[2] will point to the string "strings.c"
+    argv[3] will be a null pointer
+
+Since argv is an array of pointers, accessing the command-line arguments
+is easy. Typically a loop will be set up that examines each argument in turn.
+One way to write such a loop is to use an integer variable as an index to the
+argv array:
+    int i;
+    for(i = 1; i < argc; i++){
+        printf("%s\n", argv[i]);
+    }
+
+Another technique is to set up a pointer to argv[1], and then increment
+to step through the rest of the array, since the last element of argv is 
+always a null pointer it can terminate when it finds a null pointer in the array:
+    char **p;
+    for(p = &argv[1]; *p != NULL; p++)
+        printf("%s\n", *p);
+
+The C89 standard allows for strings to atleast be 509 characters long
+C99 increases the minimum to 4095 characters.
+
+Modifying a string literal can cause undefined behavior, because some
+compilers store identical strings once and have two pointer point to 
+the same single copy of the string, thus changes in one could lead to 
+unwanted changes in the other.
+
+Since printf and scanf expect their first argument to have type char*,
+the first argument can be a string variable instead of a string literal
+For example: char s[] = "%d\n";
+             int i;
+             printf(s, i);
+
+Chapter 14: Preprocessor
+
+Preprocessor is a piece of software that edits C programs just prior to
+compilation
+
+The behaviors of the preprocessor are controlled by preprocessing directives:
+    preprocessing directives are commands that begin with a # character
+An example is the #define directive that defines a macro - a name that represents
+something else, such as a constant or a frequently used expression. 
+The preprocessor responds to a #define by storing the name of the macro together
+with its definition.
+When the macro is used later in the program, the preprocessor expands the macro,
+replacing it by its defined value
+
+The #include directive tells the preprocessor to open a particular file and
+include its contents as part of the file being compiled
+For example: #include <stdio.h> instructs the preprocessor to open the file
+named stdio.h and bring its contents into the program.
+
+Most preprocessing directives are one of 3 categories:
+    1. Macro definition: #define defines a macrco, #undef removes a macro
+    2. File inclusion: #include causes the contents of a file to be included
+    3. Conditional compilation: #if, #ifdef, #ifndef, #elif, #else and #endif
+       allow blocks of text to be either included or excluded from program
+       dependng on conditions that can be tested by the preprocessor.
+The remaining directives: #error, #line, #pragma are more specialized and 
+used less often.
+
+Rules that apply to directives:
+
+1. Directives always begin with #
+2. Any number of spaces may separate or precede the tokens in directive
+3. Directives end at the first new-line character, unless continued
+   explicitly: To continue a directive to next line end current line with \.
+   Example: #define DISK_CAPACITY (SIDES *              \
+                                   TRACKS_PER_SIDE*     \
+                                   SECTORS_PER_TRACK*   \
+                                   BYTES_PER_SECTOR)
+4. Directives can appear anywhere in a program
+5. Comments may appear on the same line as a directive
+
+Macros Definitions are of 2 types: Simple Macros and Parameterized macros
+    Simple: #define identifer replacement-list
+    Parameterized: #define identifier(x1, x2, ....., xn) replacement-list
+        where x1, x2, x3 are identifiers or macro parameters. 
+There must be no space between the macro name and the left parenthesis in a
+parameterized macro. 
+Example:#define MAX(x, y) ((x) > (y) ? (x) : (y))
+        #define IS_EVEN(n) ((n) % 2 == 0)
+
+Macros can accept arguments of any type provided that the resulting program 
+after preprocessing is still valid. They aren't type-checked unlike functions
+
+Side effects such as ++ or -- may cause errors in macros, they must be avoided
+
+Macro definitions may contain 2 special operators: # and ##
+    The # operator converts a macro argument into a string literal and it can only
+        appear in the replacement list of a parameterised macro and the operation 
+        is called strinization.
+        Example: #define PRINT_INT(n) printf(#n " = %d\n", n)
+        The # operator in front of n instructs the preprocessor to create a string
+        literal from PRINT_INT's argument, thus the invocation: PRINT_INT(i/j);
+        will become: printf("i/j"" = %d\n", i/j);
+        And since compiler joins adjacent string literals it is equivalent to:
+        printf("i/j = %d\n", i/j);
+
+    The ## operator can paste two tokens together to forma single token. The ##
+    operation is also called token-pasting. If one of operands is a micro parameter, 
+    pasting occurs after the parameter has been replaced by the corresponding
+    argument.
+    Consider the macro: #define MK_ID(n) i##n
+    When MK_ID is invoked as (MK_ID(1) say) the preprocessor first replaces the parameter
+    n with the argument (1 in this case). Next the preprocessor joins i and 1 to 
+    make a single token(i1). Following declaration uses MK_ID to create 3 identifiers:
+        int MK_ID(1), MK_ID(2), MK_ID(3);
+    After preprocessing it becomes:
+        int i1, i2, i3;
+
+The ## operator is used infrequently used in C. An example of its use is in the MAX
+macro. As we know that the MAX macro doesnt behave properly if its arguments have side 
+effects. A solution is to write a macro that expands into the definition of a max 
+function. The macro will have a single parameter, 'type' which represents the type of
+the arguments and the return value. There's one problem though, if we use macro to 
+create more than one max function, the program wont compile because C doesn't allow
+two functions to have same name if both are defined in the same file. To solve this 
+we can use ## operator to create a different name for each version of max. 
+The macro looks like: 
+        #define GENERIC_MAX(type)           \
+        type type##_max(type x, type y)     \
+        {
+            return x > y ? x : y;           \
+        }
+
+General Properties of Macros:
+1. A macro's replacement list may contain invocations 
+   of other macros
+2. Preprocessor only replace entire tokens not promotions
+   of tokens.
+3. Macro definition remains in effect until end of the file
+
+Parenthesis in parameterized macros are needed to avoid 
+undefined behaviors. Parenthesis should be added when:
+    1. If the macro's replacement list contains an 
+       operator then always enclose it in parenthesis:
+        #define TWO_PI (2 * 3.14159)
+    2. If macros has parameters, put parenthesis around 
+       each parameter, every time it appears:
+            #define SCALE(x) ((x) * 10)
+
+To create longer macros, comma operator can be used to create
+more sophisticated macros by allowing us to make the replacement 
+list a series of expressions.
+    For example: #define ECHO(s) (gets(s), puts(s))
+
+A commonly used macro idiom format for multi-statement
+macros is as follows:
+    #define ECHO(ch)                    \
+        do {                            \
+            scanf(" %c", &(ch));        \
+            printf("You entered: %c\n", (ch));         \
+        } while(0)  // Reads a character then prints it
+
+C has several predefined macros, each macro represents an integer
+constant or a string literal.
+    __LINE__    Line number of file being compiled
+    __FILE__    Name of file being compiled
+    __DATE__    Date of compilation in mm dd yyyy
+    __TIME__    Time of compilation in hh:mm:ss
+    __STDC__    1 if compiler conforms to C standard
+
+More predefined macros:
+__STDC_HOSTED__                1 if this is a hosted implementation, 0 if freestanding
+__STDC_VERSION__               Version of C standard supported
+__STDC__IEC__559__             1 if IEC 60559 float-point arithmetic supported
+__STDC_IEC__559__COMPLEX__     1 if IEC 60599 complex arithmetic supported
+__STDC__ISO_10646__            yyyymmL if wchar_t values match ISO standard of specified year and month
+
+C allows any or all arguments in a macro to be empty. Such a call will
+contain the same number of commas as a normal call.
+Example: #define ADD(x, y) (x + y)
+         i = ADD(, k); is equivalent to k++
+
+In C89, a macro must have a fixed number of arguments
+C99 allows for macros to take an unlimited number of arguments
+Example: #define TEST(condition, ...) ((condition)? \
+         printf("Passed Test: %s\n", #condition):   \
+         printf(__VA_ARGS__))
+
+The '...' token known as 'ellipsis', goes at the end of macro's parameter
+list, preceded by ordinary parameters. __VA_ARGS__ is a special identifer
+that can appear only in the replacement list of a macro with a variable 
+number of arguments; it represents all the arguments that correspond to 
+the ellpsis. The macro TEST requires at least 2 arguments, the first 
+argument matches the condition parameter; the remaining arguments match
+the ellipsis.
+Example of TEST macro being used:
+    TEST(voltage <= max_voltage, "Voltage %d exceeds %d\n", voltage, max_voltage);
+Which is equivalent to:
+    ((voltage <= max_voltage)) ? 
+        printf("Passed test: %s\n", "voltage <= max_voltage") :
+        printf("Voltage %d exceeds %d\n", voltage, max_voltage);
+
+C99 includes a __func__ identifer, useful fot debugging purposes. Every function
+has access to the __func__ identifer, which behaves like a string variable that 
+stores the name of the currently executing function. The effect is the same as if
+each function contains the following declaration at beginning of its body:
+    static const char __func__[] = "fucntion_name";
+    where fucntion_name is the name of the function.
+
+__func__ makes it possible to write debugging macros such as:
+    #define FUNCTION_CALLED() printf("%s called\n", __func__);
+    #define FUNCTION_RETURNS() printf("%s returns\n", __func__);
+which can be placed inside functions to trace their calls:
+    void f(void){
+        FUNCTION_CALLED();
+        ...
+        FUNCTION_RETURNS();
+    }
+
+C preprocessor recognizes a number of directives that support conditional
+compilation -- the inclusion or exclusion of a section of program text
+depending on the outcome of a test performed by the preprocessor.
+
+#if and #endif directives support conditional compilation to leave a 
+part of a program in place but have the compiler ignore them. It is 
+useful for debugging and ignoring debugging code fragments.
+Example: #define DEBUG 1
+         #if DEBUG
+         printf("value of i: %d\n", i);
+         #endif
+The #if directive treats undefined identifier as macros that have value 0.
+
+Like # and ##, defined is another operator specific to the preprocessor. 
+When applied to an identifier, defined produces the value 1 if the 
+identifier is a currently defined macro and 0 otherwise. Normally
+used in conjunction with the #if directive as:
+        #if defined(DEBUG)
+         printf("value of i: %d\n", i);
+         #endif
+
+The #ifdef directive tests whether an identifer is currently defined 
+as a macro: #ifdef identifier [same as defined combined with #if]
+
+The #ifndef directive is similar to #ifdef, but tests whether an 
+identier is NOT defined as a macro: #ifndef identifer 
+[same as #if !defined(identifer)]
+
+
+Preprocesor supports #elif and #else directives to be used to in conjunction
+with #if, #ifdef or #ifndef to test a series of conditions
+
+
+Some common applcations of Conditional Compilation are:
+    1. Writing programs that are portable to several machines or OS'es
+    Example: #if defined(WIN32)
+             #elif defined(Linux)
+             ...
+             #endif
+    2. Writing programs that can be compiled with different compilers
+    Example: #if __STDC__
+             ...
+             #else
+             ...
+    3. Providing a default definition for a macro if not defined
+    Example: #ifndef BUFFER_SIZE
+             #define BUFFER_SIZE 256
+             #endif
+    4. Temporarily disabling code that contains Comments
+    Example: #if 0
+             lines containing Comments
+             #endif
+    This is called "conditioning out"
+    5. Protecting header files against multiple inclusion
+
+
+Some more directives are #error, #line and #pragma directives.
+
+#error has form: #error message where message is any sequence of tokens.
+If preprocessor encounters an #error directive it prints an error message 
+which must include message.
+Example: #if INT_MAX < 10000
+         #error int type is too small
+         #endif 
+
+
+#line directive is used to alter the way program lines are numbered.
+It has the form: #line n where n must be a sequence of digits representing
+an integer between 1 and 32767 (between 1 and 2 billion in C99).
+
+Form 2: #line n "file" 
+
+#pragma directive provides a way to request special behavior from the compiler
+It has form: #pragma tokens 
+where tokens are arbitrary tokens
+
+C99 introduces the _Pragma operator, used in conjunction with the #pragma directive.
+A _Pragma expression has the form: _Pragma ( string-literal )
+When it encounters such an expression, the preprocessor "destringizes" the 
+string-literal by removing the double quotes and replacing the escape sequences \"
+and \\ by the characters " and \ respectively. The result is a series of tokens, 
+which are then treated as though they appear in a #pragma directive.
+Example: _Pragme("data(heap_size => 1000, stack_size => 2000)") is same as:
+         #pragma data(heap_size => 1000, stack_size => 2000)
+
+Some old preprocessors can go into an infinite loop (but newer ones shouldn't) if a
+macro reappears during the expansion of a macro.
+Example: #define N (2 * M)
+         #define M (N + 1)
+         i = N; (infinite loop in older preprocessors)
+According to the C standard, if the original macro name reappears during expansion of
+a macro, the name is NOT replaced again. The assignment to i will look like:
+    i = (2 * (N + 1)); after preprocessing.
+This can be taken advantage of to write macros whose names match reserved keywords 
+or functions in the standard library. 
+Consider the sqrt library function. sqrt computes the square root of its argument,
+requiring an implementation-defined value if the argument is negative. Perhaps, 
+we would prefer that sqrt return 0 if its argument is negative. 
+Since sqrt is part of the standard library, we can't easily change it. 
+We can, however, define a sqrt macro that evaluates to 0 when given 
+a negative argument:
+    #undef sqrt
+    #define sqrt(x) ((x) >= 0 ? sqrt (x) : 0)
+Undefining sqrt before defining our own sqrt macro is a defensive measure since,
+the standard library is allowed to have both: a macro and a function with same name.
+
+
+Chapter 15: Writing Large Programs:
+
+A typical bigger C program consists of several source files and usually some header
+files. Source files contain definitions of functions and external variables whereas
+header files contain information to be shared among source files.
+
+By convention, source files have the extension .c and each source files contains 
+part of the program , primarily definitions of functions and variables. One source 
+file must contain a function named main, which serves as program starting point.
+And by convention, header files have the extension .h
+
+The #include directive lets us call functions, external variables, macro and type 
+definitions, etc from other source files.
+The #include directive tells the preprocessor to open a specfied file and insert
+its contents into the current file. Thus, if we want several source files to have 
+access to the same information, we put that information in a file and then use 
+#include to bring the file's contents into each of the source files. Files included
+in such fashion are called header files.
+
+The #include directive has 3 forms:
+1. #include <filename> (for header files that belong to C's own library)
+2. #include "filename" (for all other header files)
+3. #include tokens (for macro-expanded include (macro must expand to valid header token))
+
+The difference between the 2 forms is: How the compiler locates the header file.
+In form 1, the compiler searches the directory where the header files reside
+(usually in /usr/include)
+In form 2, the compiler searches the current directory then searches the directory
+in which system header files reside.
+The places to be searched can be altered, often by a command-line option such as
+-Ipath.
+
+The filenames in an #include directive may include infotmation that helps locate 
+the file, such as a directory path or drive specifier:
+    #include "/cprogs/utils.h"
+
+There is a difference between declaring and defining a variable. 
+For example: int i -> declares and defines it as well. 
+Declaring relates to declaring i to be a variable of type int
+Defining relates to allocating space for the variable i
+
+To declare i without defining it, we can use the keyword: extern
+    For example: extern int i; // declare i without defining it
+extern informs the compiler that i is defined elsewhere in the 
+program, so there's no need to allocate space for it.
+extern can be used for variables of all types. In arrays, it is used as:
+    extern int a[]; //we can omit the length of the array
+Since the compiler doesnt allocate space for a at this time, there's no need
+for it to know a's length.
+
+To share a varaiable among several source files, we first put a definition of
+i in one file: int i;
+If i needs to be initialized, the initializer would go here. When this file is
+compiled, the compiler will allocate storage for i. The other files contain
+declarations of i: extern int i;
+By declaring it is each file, it becomes possible to access and/or modify i 
+within those files.
+
+When a variable is shared among files, we face the challenge: To ensure that all
+declarations of a variable agree with the definition of the variable. TO avoid
+inconsistency, declarations of shared variables are usually put in header files.
+Sharing variables also has significant disadvantages.
+
+A header file may itself contain #include directives. This is called nested
+inludes.
+
+If a source file includes the same header files twice, compilation errors may result.
+This problem is common when header files include other header files. It is a good idea
+to protect all header files against multiple-inclusion. To protect a header file, we enclose
+the contents of a file in an #ifndef - #endif pair.
+    Example: #ifndef BOOLEAN_H
+             #define BOOLEAN_H
+             #define TRUE 1
+             #define FALSE 0
+             typedef int Bool;
+             #endif
+When this file is included the first time, the BOOLEAN_H macro don't be defined. so
+the preprocessor will allow the lines between #ifndef and #endif to stay. But if the
+file is included a second time, the preprocessor will remove the lines between #ifndef 
+and #endif.
+
+#error directives are often put in header files to check for conditions in which a header
+file should not be included. 
+For example: Suppose that a header files uses a feature that didnt exist prior to the original
+C89 standard. To prevent header file from being used with older, nonstandard compiler it could
+contain a #ifndef directive that tests for the existence of the __STDC__ macro.
+    #ifndef __STDC__
+    #error This header requires a Standard C compiler
+    #endif
+
+Dividing program into files:
+Each set of functions will go into a separate source file (foo.c)
+Create a header file with same name as source file (foo.h)
+Into foo.h, put prototypes for functions defined in foo.C
+Include foo.h in each source file that needs to call a function defined in foo.C
+Include foo.h in foo.c so that the compiler can check that the function prototypes in 
+foo.h are consistent with definitions in foo.C
+Main function will go in a file whose name matches the name of the program
+
+Building a multiple file program requires the same basic steps as building a small one:
+1. Compiling: Each source file in the program must be compiled separately. Header files
+              dont need to be compiled. For each source file the compiler generates a file
+              containing object code known as object files.
+2. Linking: The linker combines the object files created in the previous step along with 
+            code for libary functions to produce an executable file. Among other duties, the 
+            linker is responsible for resolving external references left behind by the compiler
+Example: gcc -o justify justify.c line.c word.C
+
+
+UNIX originated the concept of makefiles to make it easier to build large programs. 
+A makefile lists the files that are part of the program as well as describes dependencies among
+the files. 
+A UNIX makefile for justify:
+    justify : justify.o word.o line.o
+              gcc -o justify justify.o word.o line.o
+    justify.o: justify.c word.h line.h
+               gcc -c justify.C
+    word.o: word.c word.h
+            gcc -c word.c
+    line.o: line.c line.h
+            gcc -c line.c
+
+There are 4 groups of lines; each grouo is known as a rule. The first line in each rule 
+gives a target file, followed by files on which it depends. The second line is a command
+to be executed if the target should need to be rebuilt because of a change to one of its 
+dependent files.
+Once we've created a makefile for a program we can use the make utility to build or 
+rebuild the program. By checking the time and date associated with each file in the program, 
+make can determine which files are out of date. It then invokes the commands necessary to 
+rebuild the program.
+
+Some makefile details:
+1. Each command in makefile must be preceded by tab character not a series of spaces
+2. makefile is normally stored in a file named Makefile. When make is used, it automatically 
+   checks the current directory for a file with one of these names.
+3. To invoke make, use the command: make target where target is one of the targets listed in the
+    makefile. Example: make justify
+4. If no target is specified when make is invoked, it will build the target of the first rule.
+
+
+Some errors that couldnt be detected during compilation will be found during linking. Some common 
+causes are:
+1. Misspellings
+2. Missing files
+3. Missing libraries
+
+Most compilers allow for the value of a macro be defined on the command line using the -D option:
+    gcc -DDEBUG=1 foo.C
+    In this example, the macro 'DEBUG' is defined to have the value 1 in the program foo.c
+
+The option -U undefines a macro as if by using #undef
+
